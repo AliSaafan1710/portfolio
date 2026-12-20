@@ -6,16 +6,31 @@ export async function connectDB() {
     throw new Error("MONGODB_URI (or URL) is not defined in environment variables.");
   }
 
-  mongoose.set("strictQuery", true);
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
 
-  await mongoose.connect(env.mongoUri, {
-    serverSelectionTimeoutMS: 10000,
-  });
+  if (!globalThis.__portfolioMongoPromise) {
+    mongoose.set("strictQuery", true);
+    globalThis.__portfolioMongoPromise = mongoose
+      .connect(env.mongoUri, {
+        serverSelectionTimeoutMS: 10000,
+      })
+      .then((conn) => {
+        console.info(`[DB] Connected to MongoDB (${conn.connection.name})`);
+        return conn;
+      })
+      .catch((err) => {
+        globalThis.__portfolioMongoPromise = null;
+        throw err;
+      });
+  }
 
-  console.info(`[DB] Connected to MongoDB (${mongoose.connection.name})`);
+  return globalThis.__portfolioMongoPromise;
 }
 
 export async function disconnectDB() {
+  globalThis.__portfolioMongoPromise = null;
   await mongoose.disconnect();
   console.info("[DB] Disconnected from MongoDB");
 }

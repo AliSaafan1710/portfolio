@@ -4,8 +4,14 @@ export const env = {
   port: Number(process.env.PORT) || 4500,
   nodeEnv: process.env.NODE_ENV || "development",
   mongoUri: process.env.MONGODB_URI || process.env.URL || "",
-  frontendUrl: (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, ""),
-  corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:5173")
+  frontendUrl: (
+    process.env.FRONTEND_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://portfolio-ali-zeta.vercel.app")
+  ).replace(/\/+$/, ""),
+  corsOrigins: (
+    process.env.CORS_ORIGIN ||
+    "http://localhost:5173,https://portfolio-ali-zeta.vercel.app"
+  )
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),
