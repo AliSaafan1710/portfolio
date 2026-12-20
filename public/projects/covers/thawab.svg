@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#FF5A1F" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A4A52"/>
+      <stop offset="45%" stop-color="#1E1E24"/>
+      <stop offset="100%" stop-color="#0D0D10"/>
+    </linearGradient>
+    <linearGradient id="orangeCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB36B"/>
+      <stop offset="50%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#C23300"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect width="800" height="600" fill="url(#bgGlow)"/>
+
+  <!-- Glowing isometric base platform -->
+  <path d="M400 390 L610 475 L400 545 L190 475 Z" fill="#141418" stroke="#FF5A1F" stroke-width="3" filter="url(#glow)"/>
+  <path d="M400 402 L588 475 L400 534 L212 475 Z" fill="#0E0E11" stroke="#FF5A1F" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Radar geo rings -->
+  <ellipse cx="400" cy="468" rx="140" ry="38" stroke="#FF5A1F" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <ellipse cx="400" cy="468" rx="82" ry="22" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Metallic 3D Location Pin -->
+  <path d="M400 105 C320 105 262 163 262 238 C262 330 375 432 400 456 C425 432 538 330 538 238 C538 163 480 105 400 105 Z" fill="url(#metal)" stroke="#6B6B75" stroke-width="2"/>
+  <path d="M400 118 C328 118 275 170 275 238 C275 318 374 410 400 436 C426 410 525 318 525 238 C525 170 472 118 400 118 Z" fill="#121216" stroke="#2D2D35" stroke-width="1.5"/>
+
+  <!-- Glowing Orange Heart Core inside Pin -->
+  <path d="M400 296 C400 296 332 252 332 208 C332 184 351 166 374 166 C388 166 396 174 400 182 C404 174 412 166 426 166 C449 166 468 184 468 208 C468 252 400 296 400 296 Z" fill="url(#orangeCore)" filter="url(#glow)"/>
+  <path d="M400 282 C400 282 346 246 346 210 C346 193 359 180 375 180 C388 180 396 188 400 195 C404 188 412 180 425 180 C441 180 454 193 454 210 C454 246 400 282 400 282 Z" fill="#FF844B" fill-opacity="0.35"/>
+</svg>

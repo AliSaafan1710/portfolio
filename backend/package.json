@@ -1,0 +1,24 @@
+{
+  "name": "ali-saafan-portfolio-backend",
+  "version": "1.0.0",
+  "description": "Interactive Portfolio Backend API with Visitor & Company Analytics, Tracking Links, Project Engagement, CV Download Tracking, and Admin Dashboard API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed/seedProjects.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.10.1",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.10.0",
+    "ua-parser-js": "^2.0.3"
+  }
+}
